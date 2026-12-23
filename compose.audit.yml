@@ -1,0 +1,7 @@
+services:
+  audit:
+    build: ./audit
+    shm_size: 1gb
+    volumes:
+      - ./examples:/examples:ro
+      - ./audit/results:/results
