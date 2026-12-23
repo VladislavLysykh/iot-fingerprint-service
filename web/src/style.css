@@ -1,0 +1,293 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+  color: #142e39;
+  background: #f2f6f7;
+  --green: #00695d;
+}
+body,
+h1,
+h2,
+p,
+dd {
+  margin: 0;
+}
+main,
+nav {
+  max-width: 1120px;
+  padding: 0 28px;
+  margin: auto;
+}
+main {
+  padding-block: 42px;
+}
+header {
+  background: white;
+  border-bottom: 1px solid #dfe7ea;
+}
+nav,
+.line,
+.row,
+.wave {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+nav {
+  min-height: 78px;
+  padding-block: 12px;
+}
+nav b {
+  font-size: 23px;
+  margin-right: 20px;
+}
+nav span {
+  margin-left: auto;
+}
+a,
+summary {
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+a:hover,
+.active,
+summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+small {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: #226b65;
+}
+h1 {
+  font-size: clamp(32px, 5vw, 46px);
+  letter-spacing: -1.5px;
+  line-height: 1.15;
+  margin: 10px 0 26px;
+}
+h2 {
+  font-size: 22px;
+  line-height: 1.35;
+  margin: 5px 0 14px;
+}
+p,
+dt {
+  color: #506470;
+}
+p {
+  margin: 10px 0;
+}
+.panel {
+  display: block;
+  background: white;
+  padding: 24px;
+  border: 1px solid #dce5e7;
+  border-radius: 18px;
+  margin: 16px 0;
+  box-shadow: 0 4px 12px #16344205;
+}
+.grid,
+.metrics,
+dl,
+.access,
+.stack,
+.result {
+  display: grid;
+  gap: 18px;
+}
+.grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+.stat strong {
+  display: block;
+  font-size: 42px;
+  color: #142e39;
+}
+.hero,
+.intro {
+  background: #123845;
+  color: white;
+  border: 0;
+  padding: 40px;
+  border-radius: 22px;
+}
+.hero p,
+.intro p {
+  max-width: 550px;
+  color: #d0e7e9;
+  font-size: 18px;
+  margin-block: 16px 26px;
+}
+.hero h2 {
+  margin-top: 20px;
+  font-size: 30px;
+}
+.hero small,
+.intro small {
+  color: #91efca;
+}
+.hero .btn {
+  background: #98efcc;
+  color: #123845;
+}
+.access {
+  min-height: 95vh;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 32px;
+  max-width: 980px;
+}
+.intro h1 {
+  font-size: clamp(42px, 6vw, 66px);
+  margin-top: 32px;
+}
+.wave {
+  gap: 4px;
+  height: 120px;
+  flex-wrap: nowrap;
+}
+.wave i {
+  background: #92efcd;
+  border-radius: 6px;
+  flex: 1;
+}
+label,
+dt {
+  font-weight: 600;
+  font-size: 14px;
+}
+label,
+input,
+.row > *,
+.result > *,
+dl div {
+  min-width: 0;
+}
+input {
+  display: block;
+  font: inherit;
+  font-weight: 400;
+  font-size: 16px;
+  width: 100%;
+  margin-top: 6px;
+  border: 1px solid #aebfc6;
+  border-radius: 9px;
+  padding: 11px;
+  background: white;
+  color: #142e39;
+}
+button,
+.btn {
+  font: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--green);
+  color: white;
+  display: inline-block;
+}
+button:hover,
+.btn:hover {
+  filter: brightness(0.92);
+}
+button:disabled {
+  opacity: 0.6;
+}
+.light {
+  background: #e2f1ef;
+  color: #07584e;
+}
+.danger {
+  background: white;
+  color: #ac3131;
+}
+:focus-visible {
+  outline: 3px solid #3783cc;
+  outline-offset: 3px;
+}
+.row {
+  align-items: flex-end;
+  margin-block: 16px;
+}
+.row label {
+  flex: 1;
+}
+.line {
+  display: flex;
+  justify-content: space-between;
+}
+.metrics,
+dl {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+dd {
+  font-size: 20px;
+  font-weight: 600;
+}
+.result {
+  grid-template-columns: 2fr 3fr 85px;
+  align-items: center;
+  margin: 15px 0;
+}
+progress {
+  width: 100%;
+  accent-color: var(--green);
+}
+[role='alert'] {
+  color: #a12727;
+}
+body {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 800px) {
+  main,
+  nav {
+    padding: 18px;
+  }
+  nav {
+    gap: 12px;
+    font-size: 14px;
+  }
+  .access,
+  .grid,
+  .result {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .metrics,
+  dl {
+    grid-template-columns: 1fr 1fr;
+  }
+  .row label {
+    flex-basis: 100%;
+  }
+  .panel,
+  .intro {
+    padding: 16px;
+  }
+  .wave {
+    display: none;
+  }
+  .stat {
+    margin: 0;
+  }
+  .intro h1 {
+    margin: 8px 0;
+    font-size: 34px;
+  }
+  .access > * {
+    min-width: 0;
+  }
+}

@@ -1,0 +1,51 @@
+name: iot-fingerprint-service
+services:
+  keygen:
+    image: alpine:3.21
+    volumes:
+      - dbkey:/run/dbkey
+    command: ["sh", "-ec", "test -s /run/dbkey/password || head -c 36 /dev/urandom | base64 > /run/dbkey/password"]
+  db:
+    image: postgres:16-alpine
+    depends_on:
+      keygen:
+        condition: service_completed_successfully
+    environment:
+      POSTGRES_USER: iot
+      POSTGRES_DB: iot
+      POSTGRES_PASSWORD_FILE: /run/dbkey/password
+    volumes:
+      - dbkey:/run/dbkey:ro
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "iot", "-d", "iot"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  api:
+    build: ./api
+    environment:
+      WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:5173}
+      COOKIE_SECURE: ${COOKIE_SECURE:-0}
+    volumes:
+      - dbkey:/run/dbkey:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/openapi.json')"]
+      interval: 4s
+      timeout: 3s
+      retries: 30
+  web:
+    build: ./web
+    ports:
+      - "127.0.0.1:5173:80"
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  pgdata:
+  dbkey:
